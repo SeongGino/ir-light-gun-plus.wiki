@@ -1,5 +1,3 @@
-# IR-GUN4ALL - The Secret Files
-
 This is a short wiki diving into miscellaneous errata around parts of the GUN4ALL system, as well as documenting how to use MAMEHOOKER and create force feedback files for it.
 
 ## How do I use MAMEHOOKER?
