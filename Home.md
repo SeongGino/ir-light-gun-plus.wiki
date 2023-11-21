@@ -12,7 +12,7 @@ SO, for light gun enthusiasts, here's how this thing works.
 * On Windows, MAMEHOOKER requires running with Administrative privileges - otherwise, you'll have an abstract error regarding a DLL file.
 * On Linux, MAMEHOOKER requires a wineprefix with the `vbrun6` (Visual Basic 6 Runtime) winetricks verb. This will only work with games running *in the same prefix* and, obviously, only works with Windows games run through Wine (afaik, there is no such outputs support in any native Linux program or emulator... for the two programs that would use it, MAME & RetroArch, anyways).
 
-To have MAMEHOOKER "communicate" with the gun, you'll have to make sure the Arduino's COM port is mapped relative to its intended player number - so if your gun is intended to be Player 1, it has to be COM1, Player 2 is COM2, etc. Mamehook will only see up to COM4, and it's expected that your gun is dedicated to that slot.
+To have MAMEHOOKER "communicate" with the gun, you'll have to make sure the Arduino's COM port is mapped relative to its intended player number - so if your gun is intended to be Player 1, it has to be COM1, Player 2 is COM2, etc. Mamehook will only see up to COM4, and it's expected that your gun is dedicated to the appropriate slot.
 
 * **To set a COM port on Windows:**
   * While the device is plugged in, go to Device Manager and under the *"Ports (COM & LPT)"* device category, right click on the one that's likely to be your gun (for me, it mapped by default to COM5/6), and click on **Properties**
