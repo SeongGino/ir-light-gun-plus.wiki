@@ -1,4 +1,12 @@
-## How do I use MAMEHOOKER?
+### Table of Contents:
+ - [MAMEHOOKER Setup Guide](mamehooker-setup-guide)
+ - [How does MAMEHOOKER work?](how-does-mamehooker-work)
+ - [How does configuration files work?](how-does-configuration-files-work)
+ - [Opening, Writing to, and Closing COM Ports](opening-writing-to-and-closing-com-ports)
+ - [Light Gun Serial Commands](light-gun-serial-commands)
+ - [MAMEHOOKER's Pipe & State Modifiers](mamehookers-pipe--state-modifiers)
+
+## MAMEHOOKER Setup Guide
 
 [MAMEHOOKER](http://dragonking.arcadecontrols.com/static.php?page=aboutmamehooker) is... *weird,* as the force feedback capabilities are all controlled from ini files (herein referred to as "configuration files") in `MAMEHOOKER/ini/MAME`. The only documentation concerning creating these files for lightgun games (for systems compatible with it, like GUN4IR or GUN4ALL here) is a small mention of COM devices and that's it. As much as I've tried to find existing configuration files for mamehook, it has ended either in [hostile secrecy from the GUN4IR community](https://mstdn.games/@ThatOneSeong/111382116040036315), or files that *don't even work* or aren't even connected to the right device.
 
@@ -25,7 +33,7 @@ To have MAMEHOOKER "communicate" with the gun, you'll have to make sure the Ardu
 
 If you're using this with outputs provided by DemulShooter (make sure *Outputs* are enabled in `DemulShooter_GUI.exe`), Mamehook *needs to start and have its icon in the system tray first* before DS starts, followed by the game.
 ___
-# How does MAMEHOOKER work?
+## How does MAMEHOOKER work?
 
 Games to be hooked into by MAMEHOOKER have an .ini file named after their MAME rom name - or failing that, the shorthand name *of the `-rom`* used by DemulShooter for that game. So if you're configuring for *Terminator 2 - Judgement Day* in MAME, the file used will be `term2.ini`  in the `MAMEHOOKER/ini/MAME` directory - likewise, if you're configuring for *Sega Golden Gun* being run in JConfig w/ DemulShooter, the file used will be `sgg.ini`, to match the DS commandline `demulshooter.exe -target=ringwide -rom=sgg`.
 
@@ -39,7 +47,7 @@ output                    windows
  * DemulShooter is needed to provide outputs for PC/Windows-based arcade games and other compatible things. Games in DemulShooter will usually provide a `PX_CtmRecoil` & `PX_Damaged` (PX = player number, i.e. P1 or P2); the former intended for solenoid, the latter intended for rumble.
  * Supermodel *technically* provides outputs natively, but it only provides lamp control and no other significant peripheral functionality.
 
-# How does configuration files work?
+## How does configuration files work?
 
 This is the basic anatomy of a MAMEHOOKER-compatible ini file - games can have either all of or less outputs available, and depends on the game whether they provide that output channel or not, but these are what you'll want to focus on mainly:
 
@@ -101,7 +109,7 @@ Correlates to the respective player's gun's **vibration feedback when they're da
 ### `PX_Ammo/Clip/Life`
 The number of the respective player's status. I believe these are used for seven-segment displays primarily, but *Aliens Extermination* used it originally for the Pulse Rifle's ammo counter. This is for extra peripherals of the arcade cabinet, not used by GUN4ALL.
 
-## What commands do we use?
+## Opening, Writing to, and Closing COM Ports
 
 Now that you know what the outputs are connected to, how do we use them?
 
@@ -119,11 +127,13 @@ cmw 1 S, cmw 2 S,
 ```
 ...this sends a basic start command to the gun, which signals it to enter serial handoff mode. We do the same, only with a different command, for the `MameStop` line for when we're *ending* communication...
 
-COM port **END** commands, therefore, does exactly that; starting with `cmc`, followed by the port number, this closes the communication channel for the port. So for `MameStop`, we'll instead use:
+COM port **CLOSE** commands, therefore, does exactly that; starting with `cmc`, followed by the port number, this closes the communication channel for the port. So for `MameStop`, we'll instead use:
 ```
 cmw 1 E, cmw 2 E, cmc 1, cmc 2
 ```
 ...this sends the serial END command to the gun, telling it that the PC is done handling force feedback and relents control over FF back to the gun's own routines, and then properly closes the channel thereafter.
+
+## Light Gun Serial Commands
 
 The only other gun system that has MAMEHOOKER compatibility, *GUN4IR,* has seemingly established a common 'language', or a standardized set of shorthand strings that the gun looks for and responds to. *IR-GUN4ALL* does its best to replicate this by implementing the most important and relevant bits that we can use; for documentation purposes, the entire 'language' will be inscribed here, with GUN4ALL-specific notes where needed.
 
@@ -137,6 +147,10 @@ Does what it says on the tin, *starts* the serial mode on the gun - GUN4ALL will
  * `S6` - Start with everything enabled
 
 ...but it seems more like a *suggestion* than anything else as, again, it's the configuration's job to determine what devices it uses. The only thing GUN4ALL looks for is the `S`; everything else is irrelevant.
+
+### `E` - End Command
+Again, does what it says on the tin; signals the gun to exit serial mode and go back to handling its force feedback internally. Any force feedback ongoing will get shut off, and the LED will likewise turn off. There's only one kind of END command:
+ * `E` - Ends serial communication
 
 ### `M` - Mode Commands
 These set different parameters on the gun to tell it how it should behave in the game. The different "modes" are:
@@ -192,7 +206,7 @@ However, these are just for set states - many of these games have different stat
 
 For example, you want the `P1_CtmRecoil` to flip the solenoid on and off, depending on if a shot is happening. It's a very straightforward output, but it has two states - *on* and *off*. MAMEHOOKER takes care of both *engaging* and *disabling* peripherals, but there's only one line for each channel, right?
 
-This is where the `%s%` modifier is; when used, MAMEHOOKER will automatically substitute `%s%` for the on/off bit of that output channel. So our basic solenoid channel would look something like:
+This is where the `%s%` modifier comes in handy; when used, MAMEHOOKER will automatically substitute `%s%` for the on/off bit of that output channel. So our basic solenoid channel would look something like:
 ```
 cmw 1 F0x%s%
 ```
