@@ -1,5 +1,3 @@
-This is a short wiki diving into miscellaneous errata around parts of the GUN4ALL system, as well as documenting how to use MAMEHOOKER and create force feedback files for it.
-
 ## How do I use MAMEHOOKER?
 
 [MAMEHOOKER](http://dragonking.arcadecontrols.com/static.php?page=aboutmamehooker) is... *weird,* as the force feedback capabilities are all controlled from ini files (herein referred to as "configuration files") in `MAMEHOOKER/ini/MAME`. The only documentation concerning creating these files for lightgun games (for systems compatible with it, like GUN4IR or GUN4ALL here) is a small mention of COM devices and that's it. As much as I've tried to find existing configuration files for mamehook, it has ended either in [hostile secrecy from the GUN4IR community](https://mstdn.games/@ThatOneSeong/111382116040036315), or files that *don't even work* or aren't even connected to the right device.
