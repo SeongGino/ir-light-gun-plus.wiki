@@ -1,10 +1,10 @@
 ### Table of Contents:
- - [MAMEHOOKER Setup Guide](mamehooker-setup-guide)
- - [How does MAMEHOOKER work?](how-does-mamehooker-work)
- - [How does configuration files work?](how-does-configuration-files-work)
- - [Opening, Writing to, and Closing COM Ports](opening-writing-to-and-closing-com-ports)
- - [Light Gun Serial Commands](light-gun-serial-commands)
- - [MAMEHOOKER's Pipe & State Modifiers](mamehookers-pipe--state-modifiers)
+ - [MAMEHOOKER Setup Guide](#mamehooker-setup-guide)
+ - [How does MAMEHOOKER work?](#how-does-mamehooker-work)
+ - [How does configuration files work?](#how-does-configuration-files-work)
+ - [Opening, Writing to, and Closing COM Ports](#opening-writing-to-and-closing-com-ports)
+ - [Light Gun Serial Commands](#light-gun-serial-commands)
+ - [MAMEHOOKER's Pipe & State Modifiers](#mamehookers-pipe--state-modifiers)
 
 ## MAMEHOOKER Setup Guide
 
