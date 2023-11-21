@@ -27,7 +27,7 @@ To have MAMEHOOKER "communicate" with the gun, you'll have to make sure the Ardu
   * The Wineprefix that Mamehook's running in just needs to have these assigned registry keys in the Wine Registry, in `HKEY_LOCAL_MACHINE\Software\Wine\Ports` - where `ttyACM#` is the serial device of the Arduino, and `ttyS0` is built into Linux by default (and normally takes the place of COM1, hence the need to redefine them here).
 ![WineReg](https://puu.sh/JUWiE/133f88b9ed.png)
 
-If you're using this with outputs provided by DemulShooter (make sure *Outputs* are enabled in `DemulShooter_GUI.exe`), Mamehook *needs to start and have its icon in the taskbar first* before DS starts, followed by the game.
+If you're using this with outputs provided by DemulShooter (make sure *Outputs* are enabled in `DemulShooter_GUI.exe`), Mamehook *needs to start and have its icon in the system tray first* before DS starts, followed by the game.
 ___
 # How does MAMEHOOKER work?
 
