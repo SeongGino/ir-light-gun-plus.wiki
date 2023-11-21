@@ -103,7 +103,7 @@ Correlates to the respective player's gun's ***custom solenoid feedback***, *pro
 Correlates to the respective player's gun's **vibration feedback when they're damaged,** *provided by DemulShooter.* If your game uses `GunMotor` already, you'll probably want to pick either one or the other, or else you won't be able to tell the difference!
 
 ### `PX_Ammo/Clip/Life`
-The number of the respective player's status. I believe these are used for seven-segment displays primarily, but Aliens Extermination used it originally for the Pulse Rifle's ammo counter. This is for extra peripherals of the arcade cabinet, not used by GUN4ALL.
+The number of the respective player's status. I believe these are used for seven-segment displays primarily, but *Aliens Extermination* used it originally for the Pulse Rifle's ammo counter. This is for extra peripherals of the arcade cabinet, not used by GUN4ALL.
 
 ## What commands do we use?
 
