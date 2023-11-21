@@ -136,7 +136,7 @@ Does what it says on the tin, *starts* the serial mode on the gun - GUN4ALL will
  * `S4` - Start with the BLUE LED enabled
  * `S6` - Start with everything enabled
 
-...but it seems more like a *suggestion* than anything else as, again, it's the configuration's job to determine what devices it uses.
+...but it seems more like a *suggestion* than anything else as, again, it's the configuration's job to determine what devices it uses. The only thing GUN4ALL looks for is the `S`; everything else is irrelevant.
 
 ### `M` - Mode Commands
 These set different parameters on the gun to tell it how it should behave in the game. The different "modes" are:
@@ -156,7 +156,7 @@ These set different parameters on the gun to tell it how it should behave in the
    * `x1` - Auto fire on
    * `x2` - Auto fire always on
 
-Currently, GUN4ALL only sees `M1x2`, and will automatically toggle offscreen button shooting on for the game if detected (specific to serial handoff, does not affect global offscreen button mode as toggled in the gun's Pause Mode)
+Currently, GUN4ALL only sees `M1x2`, and will automatically toggle offscreen button shooting on for the game if detected (specific to serial handoff, does not affect global offscreen button mode as toggled in the gun's Pause Mode).
 
 ### `F` - Force Feedback Commands
 These are the commands that will directly activate/deactivate the gun's peripherals. They are as follows:
@@ -179,7 +179,7 @@ These are the commands that will directly activate/deactivate the gun's peripher
    * `x2` - Pulse
      * `x#` - Number of pulses, from 0 (none) to 255 (too many)
 
-The peripheral on/off signals are pretty straightforward, but the pulses bit is the amount that the gun itself is supposed to "pulse" the specific peripheral for on its own - or an automated ramping/descending action of each bit, where appropriate.
+The peripheral on/off signals are pretty straightforward, but the pulses bit is the amount that the gun itself is supposed to "pulse" the specific peripheral for on its own - or an automated ramping/descending action of each bit, where appropriate. GUN4ALL supports all of these commands, though the LED emitter, in this case, currently, will be reflected on the board's builtin DotStar/NeoPixel, if available.
 
 These commands can be combined - so if you want to have a command both pull the solenoid and start the motor, you'll make that command:
 ```
