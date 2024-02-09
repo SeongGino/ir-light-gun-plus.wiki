@@ -1,4 +1,4 @@
-# Welcome to the Wiki!
+# GUN4ALL Wiki Main Page
 
 **If you're just looking for the MAMEHOOKER guide, check out [the Secret Files!](https://github.com/SeongGino/ir-light-gun-plus/wiki/MAMEHOOKER-for-Light-Guns-%E2%80%90-The-Secret-Files)**
 
