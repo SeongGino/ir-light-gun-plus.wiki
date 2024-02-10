@@ -170,7 +170,7 @@ These set different parameters on the gun to tell it how it should behave in the
    * `x1` - Auto fire on
    * `x2` - Auto fire always on
 
-Currently (as of v2.2), GUN4ALL detects `M1x2` to automatically toggle offscreen button shooting on for the game (both outside of and in serial handoff mode) and `M8xY` for toggling the gun's burst firing for `x1` and full auto fire for `x2` when outside of serial mode. `M3` and `M5` setting types are not implemented for various reasons.
+Currently (as of *v3.0 - Rinko*), GUN4ALL detects `M1x2` to automatically toggle offscreen button shooting on for the game (both outside of and in serial handoff mode) and `M8xY` for toggling the gun's burst firing for `x1` and full auto fire for `x2` when outside of serial mode. `M3` and `M5` setting types are not implemented for various reasons.
 
 ### `F` - Force Feedback Commands
 These are the commands that will directly activate/deactivate the gun's peripherals. They are as follows:
